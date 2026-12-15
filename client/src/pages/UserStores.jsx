@@ -52,49 +52,49 @@ export default function UserStores() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-4">Stores</h1>
+      <h1 className="text-2xl font-bold text-gray-900 mb-5">Stores</h1>
 
-      <form onSubmit={handleSearch} className="bg-white p-4 rounded shadow mb-4 flex gap-2">
+      <form onSubmit={handleSearch} className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 mb-5 flex flex-col sm:flex-row gap-2.5">
         <input
-          className="border rounded px-3 py-2 w-full"
+          className="border border-gray-300 rounded-lg px-3 py-2 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
           placeholder="Search by store name or address"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button className="bg-blue-600 text-white px-4 py-2 rounded">Search</button>
+        <button className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2 rounded-lg whitespace-nowrap cursor-pointer transition">Search</button>
       </form>
 
-      {error && <p className="bg-red-100 text-red-700 p-2 rounded mb-3">{error}</p>}
-      {message && <p className="bg-green-100 text-green-700 p-2 rounded mb-3">{message}</p>}
+      {error && <p className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-sm mb-4">{error}</p>}
+      {message && <p className="bg-green-50 border border-green-200 text-green-700 px-3 py-2 rounded-lg text-sm mb-4">{message}</p>}
 
       {loading ? (
-        <p>Loading...</p>
+        <p className="text-gray-500 py-8 text-center">Loading...</p>
       ) : (
-        <div className="bg-white rounded shadow overflow-x-auto">
-          <table className="w-full text-left">
-            <thead className="bg-gray-200">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-gray-100 text-gray-700 border-b border-gray-200">
               <tr>
-                <th className="p-2">Store</th><th className="p-2">Address</th>
-                <th className="p-2">Average Rating</th><th className="p-2">Your Rating</th>
-                <th className="p-2">Rate (1-5)</th>
+                <th className="px-4 py-3 font-semibold whitespace-nowrap">Store</th><th className="px-4 py-3 font-semibold whitespace-nowrap">Address</th>
+                <th className="px-4 py-3 font-semibold whitespace-nowrap">Average Rating</th><th className="px-4 py-3 font-semibold whitespace-nowrap">Your Rating</th>
+                <th className="px-4 py-3 font-semibold whitespace-nowrap">Rate (1-5)</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-gray-200">
               {stores.length === 0 && (
-                <tr><td colSpan="5" className="p-3 text-gray-500">No stores found</td></tr>
+                <tr><td colSpan="5" className="px-4 py-6 text-center text-gray-500">No stores found</td></tr>
               )}
               {stores.map((s) => {
                 const selected = choices[s.id] ?? s.my_rating ?? "";
                 return (
-                  <tr key={s.id} className="border-t">
-                    <td className="p-2">{s.name}</td>
-                    <td className="p-2">{s.address}</td>
-                    <td className="p-2">{showRating(s.average_rating)}</td>
-                    <td className="p-2">{s.my_rating ?? "Not rated"}</td>
-                    <td className="p-2">
+                  <tr key={s.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-4 py-3 font-medium text-gray-900">{s.name}</td>
+                    <td className="px-4 py-3 text-gray-600">{s.address}</td>
+                    <td className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">{showRating(s.average_rating)}</td>
+                    <td className="px-4 py-3 text-gray-700 whitespace-nowrap">{s.my_rating ?? "Not rated"}</td>
+                    <td className="px-4 py-3 whitespace-nowrap">
                       <div className="flex gap-2">
                         <select
-                          className="border rounded px-2 py-1"
+                          className="border border-gray-300 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                           value={selected}
                           onChange={(e) => setChoices({ ...choices, [s.id]: e.target.value })}
                         >
@@ -106,7 +106,7 @@ export default function UserStores() {
                         <button
                           disabled={!selected}
                           onClick={() => handleRate(s)}
-                          className="bg-blue-600 text-white px-3 py-1 rounded disabled:opacity-50"
+                          className="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3.5 py-1.5 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition"
                         >
                           {s.my_rating ? "Update" : "Submit"}
                         </button>

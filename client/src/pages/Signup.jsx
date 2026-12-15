@@ -4,7 +4,7 @@ import api, { getError } from "../api.js";
 import { useAuth } from "../context/AuthContext.jsx";
 import { validateName, validateEmail, validatePassword, validateAddress } from "../validators.js";
 
-const input = "border rounded px-3 py-2 w-full";
+const input = "border border-gray-300 rounded-lg px-3 py-2 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500";
 
 export default function Signup() {
   const { user } = useAuth();
@@ -40,20 +40,21 @@ export default function Signup() {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-10 bg-white p-6 rounded shadow">
-      <h1 className="text-2xl font-bold mb-4">Sign up</h1>
-      {error && <p className="bg-red-100 text-red-700 p-2 rounded mb-3">{error}</p>}
-      <form onSubmit={handleSubmit} className="space-y-3">
+    <div className="max-w-md mx-auto mt-8 sm:mt-12 bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-gray-200">
+      <h1 className="text-2xl font-bold text-gray-900 mb-1">Sign up</h1>
+      <p className="text-sm text-gray-500 mb-5">Create a customer account to rate stores</p>
+      {error && <p className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-sm mb-4">{error}</p>}
+      <form onSubmit={handleSubmit} className="space-y-4">
         <input className={input} name="name" placeholder="Full name (20-60 characters)" value={form.name} onChange={handleChange} />
         <input className={input} name="email" placeholder="Email" value={form.email} onChange={handleChange} />
         <textarea className={input} name="address" rows="3" placeholder="Address (max 400 characters)" value={form.address} onChange={handleChange} />
         <input className={input} type="password" name="password" placeholder="Password (8-16, 1 uppercase, 1 special)" value={form.password} onChange={handleChange} />
-        <button disabled={loading} className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-50">
+        <button disabled={loading} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition">
           {loading ? "Creating account..." : "Sign up"}
         </button>
       </form>
-      <p className="mt-4 text-sm">
-        Already have an account? <Link to="/login" className="text-blue-600 underline">Login</Link>
+      <p className="mt-5 text-sm text-gray-600 text-center">
+        Already have an account? <Link to="/login" className="text-blue-600 hover:text-blue-700 font-medium hover:underline">Login</Link>
       </p>
     </div>
   );

@@ -2,7 +2,7 @@ import { useState } from "react";
 import api, { getError } from "../api.js";
 import { validatePassword } from "../validators.js";
 
-const input = "border rounded px-3 py-2 w-full";
+const input = "border border-gray-300 rounded-lg px-3 py-2 w-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500";
 
 export default function ChangePassword() {
   const [form, setForm] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
@@ -40,15 +40,16 @@ export default function ChangePassword() {
   }
 
   return (
-    <div className="max-w-md mx-auto mt-6 bg-white p-6 rounded shadow">
-      <h1 className="text-2xl font-bold mb-4">Change Password</h1>
-      {error && <p className="bg-red-100 text-red-700 p-2 rounded mb-3">{error}</p>}
-      {message && <p className="bg-green-100 text-green-700 p-2 rounded mb-3">{message}</p>}
-      <form onSubmit={handleSubmit} className="space-y-3">
+    <div className="max-w-md mx-auto mt-6 bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-gray-200">
+      <h1 className="text-2xl font-bold text-gray-900 mb-1">Change Password</h1>
+      <p className="text-sm text-gray-500 mb-5">Update your account password</p>
+      {error && <p className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-sm mb-4">{error}</p>}
+      {message && <p className="bg-green-50 border border-green-200 text-green-700 px-3 py-2 rounded-lg text-sm mb-4">{message}</p>}
+      <form onSubmit={handleSubmit} className="space-y-4">
         <input className={input} type="password" name="currentPassword" placeholder="Current password" value={form.currentPassword} onChange={handleChange} />
         <input className={input} type="password" name="newPassword" placeholder="New password" value={form.newPassword} onChange={handleChange} />
         <input className={input} type="password" name="confirmPassword" placeholder="Confirm new password" value={form.confirmPassword} onChange={handleChange} />
-        <button disabled={loading} className="w-full bg-blue-600 text-white py-2 rounded disabled:opacity-50">
+        <button disabled={loading} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition">
           {loading ? "Saving..." : "Change password"}
         </button>
       </form>
